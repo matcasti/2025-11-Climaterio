@@ -30,9 +30,35 @@ model_data_std <-
 
 # Specify the models ------------------------------------------------------
 
+## Unadjusted models ===
+
 model_formula <-
   bf(formula = mvbind(sdmt_score, ace_r_total) ~
-     etapa_climaterio * edad_diagnositco_menop +
+       etapa_climaterio * edad_diagnositco_menop +
+       etapa_climaterio:edad + edad_diagnositco_menop:edad + edad) +
+  set_rescor(TRUE)
+
+fit_simple <- brm(
+  formula = model_formula,
+  data = model_data_std,
+  family = gaussian(),
+  prior = set_prior("normal(0, 3)", class = "b"),
+  chains = 4, cores = 4,
+  iter = 7500, warmup = 2500,
+  seed = 1234,
+  control = list(
+    adapt_delta = 0.99
+  ),
+  file = "models/fit_simple.rds"
+)
+
+rstan::check_hmc_diagnostics(fit_adj$fit)
+
+## Adjusted models ===
+
+model_formula <-
+  bf(formula = mvbind(sdmt_score, ace_r_total) ~
+       etapa_climaterio * edad_diagnositco_menop +
        etapa_climaterio:edad + edad_diagnositco_menop:edad + edad +
        etapa_climaterio:nivel_educativo + edad_diagnositco_menop:nivel_educativo + nivel_educativo) +
   set_rescor(TRUE)
@@ -52,8 +78,3 @@ fit_adj <- brm(
 )
 
 rstan::check_hmc_diagnostics(fit_adj$fit)
-
-
-# -------------------------------------------------------------------------
-
-posterior_estimates <- as.data.table(fit_adj)

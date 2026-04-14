@@ -18,19 +18,13 @@ fit <- readRDS("models/fit_adj.rds")
 # -------------------------------------------------------------------------
 
 report_model(fit)
-
-# Una mayor etapa de climaterio se asocia a un menor score total en el SDMT.
+#> ...
 #>  3:                        b sdmtscore etapa climaterio.L      $\beta$ = -1.09, CI~95%~[-1.8, -0.36], pd = 99.9%, ps = 99.7%
-
-# Tener una mayor edad cronológico, al igual que un diagnóstico más tardío de menopausia, se asoció a menor score total en el SDMT.
+#> ...
 #>  5:                    b sdmtscore edad diagnositco menop        $\beta$ = -0.39, CI~95%~[-0.79, 0.01], pd = 97%, ps = 92.2%
 #>  6:                                      b sdmtscore edad      $\beta$ = -0.18, CI~95%~[-0.63, 0.26], pd = 79.3%, ps = 64.4%
-
-# El nivel educativo no se asoció a un mejor puntaje en el SDMT.
 #>  7:                         b sdmtscore nivel educativo.L          $\beta$ = 0.07, CI~95%~[-0.06, 0.2], pd = 83.9%, ps = 31%
 #>  8:                         b sdmtscore nivel educativo.Q        $\beta$ = 0.08, CI~95%~[-0.05, 0.2], pd = 89.8%, ps = 38.3%
-
-# Sin embargo, en mujeres con un diagnóstico más tardío de menopausia, una
 #>  9: b sdmtscore etapa climaterio.L:edad diagnositco menop        $\beta$ = 0.99, CI~95%~[0.25, 1.71], pd = 99.6%, ps = 99.2%
 #> 10: b sdmtscore etapa climaterio.Q:edad diagnositco menop     $\beta$ = -0.77, CI~95%~[-1.43, -0.07], pd = 98.6%, ps = 97.3%
 #> 11:                   b sdmtscore etapa climaterio.L:edad       $\beta$ = -1.52, CI~95%~[-2.32, -0.72], pd = 100%, ps = 100%
