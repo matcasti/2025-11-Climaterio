@@ -28,6 +28,8 @@ The corresponding github repository is arranged in the following manner:
 | `models/`  | Contains the model objects ran in the `R/3-models.R` script.                                                                                                                                                           |
 +------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
+: Repository structure.
+
 The `data-raw/` directory is not included in this repository due to sensitive information regarding participants data, only the processed and anonymized available in `data/` directory.
 
 ## Packages used
@@ -52,5 +54,6 @@ The R packages used for the data analysis pipeline were the following:
 | `cowplot`    | Used for generating the grid of plots for the main figure, using the `cowplot::plot_grid()` function.                                                                                                                                                                                     |
 +--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
-For further inquiries in regards to the data or code, open an issue in the repository.
+: R packages used for the research pipeline.
 
+For further inquiries in regards to the data or code, open an issue in the repository.
